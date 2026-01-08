@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelPop Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              'pixel-blue': '#93c5fd', // blue-300
+              'pixel-purple': '#e9d5ff', // purple-200
+              'brand-lime': 'var(--brand-lime, #a3e635)', 
+              'brand-black': 'var(--brand-black, #050505)',
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'float-delayed': 'float 6s ease-in-out 3s infinite',
+              'float-slow': 'float 8s ease-in-out infinite',
+              'mask-up': 'maskUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              'blur-in-up': 'blurInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              'pop-in-elastic': 'popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+              'glitch-slam': 'glitchSlam 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+              'pixel-shimmer': 'shimmer 4s ease-in-out infinite',
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'spin-slow': 'spin 12s linear infinite',
+              'marquee': 'marquee 25s linear infinite',
+              'marquee-reverse': 'marqueeReverse 25s linear infinite',
+              'reveal-up': 'revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pop-in': 'popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              maskUp: {
+                '0%': { transform: 'translateY(110%)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              blurInUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px) scale(0.95)', filter: 'blur(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+              },
+              glitchSlam: {
+                '0%': { transform: 'translateY(-100%) scale(0.5) skewX(20deg)', opacity: '0', filter: 'blur(10px)' },
+                '40%': { transform: 'translateY(10%) scale(1.1) skewX(-10deg)', opacity: '1', filter: 'blur(0)' },
+                '60%': { transform: 'translateY(-5%) scale(0.95) skewX(5deg)' },
+                '80%': { transform: 'translateY(2%) scale(1.02) skewX(-2deg)' },
+                '100%': { transform: 'translateY(0) scale(1) skewX(0)' },
+              },
+              revealUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              popIn: {
+                '0%': { opacity: '0', transform: 'scale(0.8) rotate(-10deg)' },
+                '100%': { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+              },
+              shimmer: {
+                '0%, 100%': { opacity: '0.4' },
+                '50%': { opacity: '0.8' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              marquee: {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-100%)' },
+              },
+              marqueeReverse: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(0%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --brand-lime: #a3e635;
+        --brand-black: #050505;
+      }
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background-color: var(--brand-black);
+      }
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+      .delay-400 { animation-delay: 400ms; }
+      .delay-500 { animation-delay: 500ms; }
+      .delay-600 { animation-delay: 600ms; }
+      .delay-700 { animation-delay: 700ms; }
+      .delay-800 { animation-delay: 800ms; }
+      .delay-1000 { animation-delay: 1000ms; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@splinetool/react-spline": "https://esm.sh/@splinetool/react-spline",
+    "@splinetool/runtime": "https://esm.sh/@splinetool/runtime"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
